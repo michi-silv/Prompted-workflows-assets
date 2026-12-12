@@ -1,0 +1,103 @@
+/* Instagram Reel 9:16 (1080x1920). cqw = 10.8px. Keep key content inside the safe area (about 12% to 80% of the height). */
+.stg .glow2{right:-30%;top:-18%;width:130%;height:70%}
+/* 1 hook */
+.stg .qq{font-size:12.4cqw;padding:0 6%;line-height:1.12}
+/* 2 clock */
+.stg .cgrp{gap:5cqw}
+.stg .cw{width:46cqw;height:46cqw}
+.stg .cgrp .big2{font-size:14cqw}
+/* 3 meet */
+.stg .meet2{gap:2.6cqw}.stg .lg3 svg{width:11cqw;height:11cqw}.stg .mt2{font-size:10cqw}
+/* 4 promise */
+.stg .prm{font-size:8.3cqw;padding:0 3%}
+.stg .fimg{width:28cqw}
+/* 5 stack */
+.stg .agc{left:5%;width:90%;height:300px;gap:2.4cqw;padding:0 3cqw;border-radius:3cqw}
+.stg .chp{font-size:2.9cqw;padding:1.2cqw 2.4cqw 1.2cqw 1.4cqw;gap:1.4cqw}
+.stg .chp i{width:4.4cqw;height:4.4cqw;padding:.9cqw}
+.stg .ct img{height:190px;max-width:52%;border-radius:1.4cqw}
+.stg .ct .bulb3d{height:150px}.stg .bulbs{height:170px;gap:1.2cqw}.stg .bulb3d.b0{height:170px}.stg .bulb3d.b1{height:140px}.stg .bulb3d.b2{height:160px}.stg .bulb3d.b3{height:140px}.stg .bulb3d.b4{height:125px}
+.stg .scr{width:36cqw;gap:1.2cqw}.stg .scr .hd s{height:2.4cqw}.stg .scr .mt s{height:1.8cqw}.stg .scr .pl s{height:1.6cqw}
+.stg .ct .mo{gap:1.2cqw}.stg .ct .mo img{width:10.6cqw}
+.stg .ct .chk{font-size:2.3cqw;white-space:nowrap}
+.stg .cur.tap{width:6.4cqw;height:6.4cqw;margin:-3.2cqw 0 0 -3.2cqw}
+/* 6 pipeline: 2 x 3 grid */
+.stg .pipe{grid-template-columns:repeat(2,1fr);left:4%;right:4%;top:11%;bottom:9%;gap:3cqw;align-items:stretch}
+.stg .pc{padding:2.4cqw;gap:1.8cqw;min-height:0;border-radius:2.6cqw}
+.stg .pc .chp{font-size:2.5cqw;padding:.9cqw 2cqw .9cqw 1.1cqw}.stg .pc .chp i{width:3.4cqw;height:3.4cqw;padding:.7cqw}
+.stg .pc .bulbs.sm{padding:.4cqw 0}.stg .pc .bulbs.sm .bulb3d{height:8cqw!important}.stg .pc .bulbs.sm .bulb3d.b0{height:11cqw!important}
+.stg .pc .scr{gap:.9cqw}.stg .pc .scr .hd s{height:1.5cqw}.stg .pc .scr .mt s{height:1.1cqw}.stg .pc .scr .pl s{height:1cqw}
+.stg .pc .mo{grid-template-columns:repeat(2,1fr);gap:1cqw}
+.stg .pc .chk{font-size:2.2cqw;gap:.8cqw}
+.stg .wires{display:none}
+/* 7 macro list */
+.stg .mac6{width:84cqw;margin-left:-42cqw;top:48%}
+.stg .mac6 .nv.m{top:-75px;height:150px;font-size:7cqw;padding:0 5cqw;gap:3.6cqw}
+.stg .mac6 .nv.m .ic{width:6.8cqw;height:6.8cqw}
+.stg .mac6 .pbar{left:-2cqw;right:-2cqw;top:-82px;height:164px;border-radius:5cqw}
+/* 8 command-line */
+.stg .term{left:5%;font-size:8.8cqw;gap:2cqw}.stg .term .blk{width:4.6cqw;height:8.4cqw}
+.stg .tline{left:5%;width:90%;top:calc(50% + 8cqw)}
+/* 9 message bar */
+.stg .tagc{left:5%;top:25%;font-size:3.6cqw;padding:1.2cqw 3cqw 1.2cqw 1.8cqw;border-radius:4cqw;gap:1.8cqw}.stg .tagc .sym{width:5cqw;height:5cqw;font-size:3cqw}
+.stg .comp{left:5%;right:5%;top:33%;height:auto;min-height:56cqw;border-radius:8cqw;padding:6cqw;flex-wrap:wrap;align-content:space-between;gap:4cqw}
+.stg .comp .mic{order:1;flex:1 1 100%;width:7cqw;height:7cqw}
+.stg .comp .ctx{order:2;flex:1 1 100%;font-size:5.4cqw;white-space:normal;line-height:1.3}
+.stg .comp .cb2{display:none}
+.stg .comp .run{order:3;margin-left:auto;width:17cqw;height:17cqw;border-radius:4.6cqw;padding:4.4cqw}
+/* 10 tap on Run */
+.stg .runbig{width:52cqw;height:52cqw;margin:-26cqw 0 0 -26cqw;border-radius:12cqw;padding:13cqw}
+.stg .rip{width:52cqw;height:52cqw;margin:-26cqw 0 0 -26cqw;border-radius:12cqw;border-width:.9cqw}
+/* 11 relay */
+.stg .relay{width:90cqw;margin:-6cqw 0 0 -45cqw;height:12cqw}
+.stg .rline{left:6cqw;right:6cqw;height:.7cqw}
+.stg .rl{width:12.4cqw;height:12.4cqw;padding:3cqw;border-width:.6cqw}
+/* 12 AI chat (safe area: header and composer pulled in from the edges) */
+.stg .chtop{top:150px;height:100px;padding:0 5cqw;font-size:3.4cqw}
+.stg .chtop .sym{width:4.6cqw;height:4.6cqw;font-size:2.8cqw;border-radius:1.4cqw}.stg .chtop .tr i{width:5cqw;height:5cqw}
+.stg .msgs{left:4%;right:4%;top:270px;bottom:470px}
+.stg .flow{top:10px}
+.stg .um{margin-bottom:4.4cqw}
+.stg .ub{max-width:84%;font-size:3.6cqw;padding:2.8cqw 3.6cqw;border-radius:4.4cqw 4.4cqw 1.2cqw 4.4cqw}
+.stg .ub .chip.s{font-size:2.8cqw;margin-top:1.8cqw}.stg .ub .chip.s .sym{width:3.8cqw;height:3.8cqw;font-size:2.4cqw}
+.stg .am{gap:2.6cqw}
+.stg .av .sym{width:6.4cqw;height:6.4cqw;font-size:4cqw;border-radius:1.8cqw}
+.stg .ab{font-size:3.8cqw;gap:1.8cqw}.stg .ab .g{font-size:2.8cqw}
+.stg .dots{margin-top:4cqw;height:3cqw;gap:1cqw}.stg .dots i{width:1.4cqw;height:1.4cqw}
+.stg .ab .rcol{gap:2.2cqw;margin-top:1.4cqw}
+.stg .ab .rcol .agc{height:21cqw;gap:2cqw;padding:0 2.6cqw;border-radius:3cqw;left:auto;width:100%}
+.stg .ab .rcol .chp{font-size:2.6cqw;padding:1cqw 2cqw 1cqw 1.2cqw}.stg .ab .rcol .chp i{width:3.8cqw;height:3.8cqw;padding:.8cqw}
+.stg .ab .rcol .ct img{height:15cqw;max-width:56%}
+.stg .ab .rcol .ct .mo img{height:auto;width:9.4cqw}
+.stg .ab .rcol .ct .chk{font-size:2.2cqw;white-space:nowrap}
+.stg .cmp2{left:4%;right:4%;bottom:270px;height:130px;border-radius:65px;font-size:3.4cqw;padding:0 3cqw 0 4cqw}
+.stg .cmp2 .pl{font-size:5cqw}.stg .cmp2 .snd{width:90px;height:90px;font-size:4.4cqw}
+/* 13 slide to publish */
+.stg .pub{width:88cqw;height:21cqw;margin:-10.5cqw 0 0 -44cqw;border-radius:10.5cqw}
+.stg .phd{width:18cqw;height:18cqw;left:1.5cqw;top:1.5cqw;padding:4.6cqw}
+.stg .plab{font-size:5.6cqw;padding-left:11cqw}
+/* 14 comparison: one above the other */
+.stg .cmpA,.stg .cmpB{left:8%;width:84%;height:30%;padding:5cqw 6cqw;border-radius:5cqw}
+.stg .cmpA{top:14%}.stg .cmpB{top:56%}
+.stg .cmpA .n,.stg .cmpB .n{font-size:30cqw}
+.stg .cmpA .l,.stg .cmpB .l{font-size:5cqw}
+.stg .stk{right:5cqw;top:4cqw;width:36cqw;height:36cqw}.stg .stk img{width:30cqw;border-radius:1.4cqw}
+.stg .vs{width:22cqw;height:22cqw;margin:-11cqw 0 0 -11cqw;border-width:.8cqw}.stg .vs span{font-size:10.4cqw}
+/* 15 tagline: stacked */
+.stg .tg2{flex-direction:column;gap:6cqw}
+.stg .tl1{font-size:17cqw;text-align:center}
+.stg .tvl{width:32cqw;height:.9cqw;transform-origin:left}
+.stg .tl2{font-size:10.4cqw;text-align:center;white-space:normal}
+.stg .frag{font-size:3.4cqw;padding:2cqw 3.6cqw}.stg .f1{left:5%;top:22%}.stg .f2{right:5%;top:14%}.stg .f3{left:8%;bottom:20%}.stg .f4{right:6%;bottom:12%}
+/* 16 logo */
+.stg .lk3{width:42cqw;height:42cqw;margin:-21cqw 0 0 -21cqw}
+.stg .lg2 svg{width:42cqw;height:42cqw}
+.stg .ring2{width:42cqw;height:42cqw;margin:-21cqw 0 0 -21cqw}
+.stg .od{left:-3cqw;top:-3cqw;width:6cqw;height:6cqw}
+.stg .mt2{font-size:11.6cqw}.stg .lg3 svg{width:12cqw;height:12cqw}
+.stg .ub{font-size:4.2cqw}.stg .ab{font-size:4.4cqw}.stg .ab .g{font-size:3.2cqw}
+.stg .ub .chip.s{font-size:3.2cqw}.stg .ub .chip.s .sym{width:4.4cqw;height:4.4cqw}
+.stg .ab .rcol .agc{height:24cqw}.stg .ab .rcol .chp{font-size:3cqw}.stg .ab .rcol .chp i{width:4.4cqw;height:4.4cqw}
+.stg .ab .rcol .ct img{height:17.5cqw}.stg .ab .rcol .ct .mo img{width:10.6cqw}.stg .ab .rcol .ct .chk{font-size:2.5cqw}
+.stg .av .sym{width:7.4cqw;height:7.4cqw}
+.stg .cmp2 .ph{font-size:3.8cqw}
