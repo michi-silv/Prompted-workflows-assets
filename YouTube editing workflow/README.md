@@ -19,6 +19,7 @@ Everything made to promote and sell the **YouTube Video Editing Workflow** (also
 | `social/linkedin-gifs/` | 16 LinkedIn GIFs (L01 to L16) with poster frames. Also used on the Facebook page. |
 | `social/instagram-stories/` | Instagram story GIFs and final PNGs. |
 | `social/captions/` | Approved captions for the five launch videos. |
+| `website-images/` | The six agent cards (01 to 06: Idea, Title, Script, Raw Cut, Motion, Final touches) and three page images (from idea to upload, 1 person 6 agents thumbnail, Claude Code video editing) as used on the YouTube Content Machine page. |
 | `motion-elements/stills/` | 12 cropped stills of the reusable animated elements (see below). |
 | `motion-elements/source/` | The HTML film pages, build scripts, sound scripts and render tools that produce them. |
 | `motion-elements/brand/` | Prompted symbol and wordmark SVGs. |
