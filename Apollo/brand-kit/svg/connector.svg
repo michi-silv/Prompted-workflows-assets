@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="246" height="56" viewBox="0 0 246 56"><title>Connector Line</title>
+<defs>
+ <linearGradient id="panel-gradient" x2="1" y2="1"><stop stop-color="#171b21"/><stop offset="1" stop-color="#0d1014"/></linearGradient>
+ <linearGradient id="scanner-gradient" x2="0" y2="1"><stop stop-color="#173a35"/><stop offset="1" stop-color="#0a171c"/></linearGradient>
+ <linearGradient id="area-gradient" x2="0" y2="1"><stop stop-color="#ffd329" stop-opacity=".30"/><stop offset="1" stop-color="#ffd329" stop-opacity=".01"/></linearGradient>
+</defs><path d="M8 43H75L105 14H238" fill="none" stroke="#8CF4C4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="43" r="4" fill="#8CF4C4"/><circle cx="238" cy="14" r="4" fill="#8CF4C4"/></svg>

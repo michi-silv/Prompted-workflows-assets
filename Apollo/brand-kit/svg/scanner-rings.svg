@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="440" viewBox="0 0 280 440"><title>Scanner Rings</title>
+<defs>
+ <linearGradient id="panel-gradient" x2="1" y2="1"><stop stop-color="#171b21"/><stop offset="1" stop-color="#0d1014"/></linearGradient>
+ <linearGradient id="scanner-gradient" x2="0" y2="1"><stop stop-color="#173a35"/><stop offset="1" stop-color="#0a171c"/></linearGradient>
+ <linearGradient id="area-gradient" x2="0" y2="1"><stop stop-color="#ffd329" stop-opacity=".30"/><stop offset="1" stop-color="#ffd329" stop-opacity=".01"/></linearGradient>
+</defs><ellipse id="orbit-1" cx="140" cy="29" rx="111" ry="15" fill="none" stroke="#FFD329" stroke-opacity="0.86" stroke-width="2"/><ellipse id="orbit-2" cx="140" cy="120" rx="118" ry="19" fill="none" stroke="#8CF4C4" stroke-opacity="0.29" stroke-width="1.2"/><ellipse id="orbit-3" cx="140" cy="221" rx="118" ry="19" fill="none" stroke="#8CF4C4" stroke-opacity="0.29" stroke-width="1.2"/><ellipse id="orbit-4" cx="140" cy="322" rx="118" ry="19" fill="none" stroke="#8CF4C4" stroke-opacity="0.29" stroke-width="1.2"/><ellipse id="orbit-5" cx="140" cy="421" rx="111" ry="15" fill="none" stroke="#FFD329" stroke-opacity="0.86" stroke-width="2"/></svg>

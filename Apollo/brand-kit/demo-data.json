@@ -1,0 +1,264 @@
+{
+  "hrv": {
+    "unit": "ms",
+    "labels": [
+      "MON",
+      "TUE",
+      "WED",
+      "THU",
+      "FRI",
+      "SAT",
+      "SUN"
+    ],
+    "values": [
+      47,
+      51,
+      48,
+      56,
+      53,
+      54,
+      54
+    ]
+  },
+  "resting-heart-rate": {
+    "unit": "bpm",
+    "labels": [
+      "MON",
+      "TUE",
+      "WED",
+      "THU",
+      "FRI",
+      "SAT",
+      "SUN"
+    ],
+    "values": [
+      55,
+      54,
+      55,
+      53,
+      54,
+      54,
+      53
+    ]
+  },
+  "body-weight": {
+    "unit": "kg",
+    "labels": [
+      "07 NOV",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13 NOV"
+    ],
+    "values": [
+      105.4,
+      105.1,
+      104.8,
+      104.3,
+      104.1,
+      103.7,
+      103.4
+    ]
+  },
+  "training-load": {
+    "unit": "kg",
+    "labels": [
+      "WK 1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "values": [
+      50,
+      52.5,
+      55,
+      55,
+      57.5,
+      60,
+      62.5
+    ]
+  },
+  "steps": {
+    "unit": "steps",
+    "labels": [
+      "MON",
+      "TUE",
+      "WED",
+      "THU",
+      "FRI",
+      "SAT",
+      "SUN"
+    ],
+    "values": [
+      3500,
+      4600,
+      5220,
+      6050,
+      5700,
+      7340,
+      4664
+    ]
+  },
+  "sleep": {
+    "unit": "hours",
+    "labels": [
+      "MON",
+      "TUE",
+      "WED",
+      "THU",
+      "FRI",
+      "SAT",
+      "SUN"
+    ],
+    "values": [
+      7.1,
+      7.8,
+      7.0,
+      8.1,
+      7.5,
+      8,
+      8.4
+    ]
+  },
+  "calories": {
+    "logged": 1032,
+    "target": 2100,
+    "unit": "kcal"
+  },
+  "macros": {
+    "Protein": {
+      "logged": 93,
+      "target": 180,
+      "unit": "g"
+    },
+    "Carbs": {
+      "logged": 111,
+      "target": 200,
+      "unit": "g"
+    },
+    "Fat": {
+      "logged": 24,
+      "target": 65,
+      "unit": "g"
+    }
+  },
+  "readiness": {
+    "score": 86,
+    "scale": 100
+  },
+  "workout-progress": {
+    "completed": 6,
+    "total": 14,
+    "unit": "exercises"
+  },
+  "rest-timer": {
+    "remainingSeconds": 45,
+    "totalSeconds": 60
+  },
+  "meal-entry": {
+    "meal": "Chicken and rice",
+    "estimatedKcal": 480,
+    "preMealKcal": 552,
+    "postMealKcal": 1032
+  },
+  "protein-trend": {
+    "unit": "g",
+    "labels": [
+      "MON",
+      "TUE",
+      "WED",
+      "THU",
+      "FRI",
+      "SAT",
+      "SUN"
+    ],
+    "values": [
+      126,
+      142,
+      117,
+      160,
+      152,
+      172,
+      93
+    ]
+  },
+  "active-calories": {
+    "unit": "kcal",
+    "labels": [
+      "MON",
+      "TUE",
+      "WED",
+      "THU",
+      "FRI",
+      "SAT",
+      "SUN"
+    ],
+    "values": [
+      190,
+      288,
+      260,
+      385,
+      440,
+      315,
+      328
+    ]
+  },
+  "sleep-stages": {
+    "Awake": 30,
+    "REM": 104,
+    "Light": 306,
+    "Deep": 94
+  },
+  "set-tracker": {
+    "exercise": "Bench press",
+    "sets": [
+      {
+        "reps": 8,
+        "loadKg": 62.5,
+        "done": true
+      },
+      {
+        "reps": 8,
+        "loadKg": 62.5,
+        "done": true
+      },
+      {
+        "reps": 8,
+        "loadKg": 62.5,
+        "done": false
+      }
+    ]
+  },
+  "weekly-training": {
+    "sessions": [
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "meditation": {
+    "minutes": [
+      5,
+      0,
+      10,
+      0,
+      8,
+      12,
+      10
+    ]
+  },
+  "training-window": {
+    "start": "18:30",
+    "end": "19:40",
+    "durationMinutes": 70
+  }
+}
