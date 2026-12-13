@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Prompted Workflow Blueprint</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.grid{position:absolute;left:24px;right:24px;top:212px;height:990px;
+  background-image:radial-gradient(circle,#262626 1px,transparent 1.3px);background-size:24px 24px;background-position:12px 12px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent)}
+.stats{position:absolute;top:220px;left:72px;right:40px;display:flex;gap:28px;align-items:center;font-size:14px;color:var(--soft)}
+.stats b{font-weight:400;color:#fff}
+.stats .sp{flex:1;height:1px;background:var(--line-soft)}
+#wires{position:absolute;left:0;top:0;overflow:visible}
+.ph{position:absolute;left:30px;width:28px;display:flex;align-items:center;justify-content:center}
+.ph span{transform:rotate(-90deg);white-space:nowrap;font-size:13px;color:var(--mute)}
+.ph::before{content:"";position:absolute;left:13px;top:6px;bottom:6px;width:1px;background:var(--line-soft)}
+.ph span{background:var(--ink);padding:0 8px;position:relative}
+
+.card{position:absolute;width:432px;height:204px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column}
+.card.L{left:72px}.card.R{left:608px}
+.card.on{border-color:var(--blue);box-shadow:0 0 0 4px rgba(61,90,254,.07),0 20px 60px -30px rgba(61,90,254,.7)}
+.hd{display:flex;align-items:center;gap:10px}
+.hd .n{font:500 12.5px var(--mono);color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.card.on .hd .n{border-color:var(--blue);color:#fff;background:rgba(61,90,254,.16)}
+.hd h2{font-size:21px;font-weight:500;flex:1}
+.ag{margin-top:9px}
+.ag h3{font-size:18px;font-weight:500;line-height:1.25}
+.ag p{font-size:14.5px;color:var(--soft);margin-top:2px;line-height:1.4}
+.pv{margin-top:auto;display:flex;align-items:center;gap:7px}
+.th{width:66px;height:37px;border-radius:6px;border:1px solid var(--line);background-size:cover;background-position:center;flex:none;position:relative}
+.th.sel{border-color:var(--blue);box-shadow:0 0 0 2px rgba(61,90,254,.25)}
+.th em{position:absolute;right:3px;bottom:2px;font:500 10px var(--mono);font-style:normal;background:rgba(0,0,0,.75);padding:0 3px;border-radius:3px}
+.meta{font-size:13px;color:var(--mute);margin-left:auto;text-align:right;line-height:1.35}
+.meta b{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:2px 9px 2px 7px;display:inline-flex;gap:5px;align-items:center}
+.chips span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:9px}
+.two h3{font-size:18px;font-weight:500;line-height:1.25}
+.two p{font-size:14.5px;color:var(--soft);margin-top:2px;line-height:1.4}
+.quote{border-left:1px solid var(--blue-soft);border-left-color:var(--line);padding-left:10px;font-size:14px;line-height:1.35;flex:1}
+.gap{display:inline-block;font:400 12px var(--mono);color:var(--soft);border:1px dashed var(--line);border-radius:4px;padding:0 5px;margin-top:4px}
+.tl{flex:1;display:flex;flex-direction:column;gap:3px;padding:6px;border:1px solid var(--line-soft);border-radius:8px;background:var(--well);position:relative}
+.lane{display:flex;gap:2px;height:9px}
+.lane span{border-radius:2px;background:#3A3A3A}
+.lane.a span{background:#262626}
+.lane span.x{background:rgba(61,90,254,.28);box-shadow:inset 0 0 0 1px #3D5AFE}
+.lane span.g{background:transparent}
+.phd{position:absolute;top:2px;bottom:2px;width:1px;background:#fff;left:61%;box-shadow:0 0 6px #fff}
+.sw{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);flex:none}
+.aa{font-size:22px;font-weight:300;margin-left:6px}
+
+.lbl{position:absolute;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
+.lbl .file{background:var(--ink)}
+.lbl.on .file{border-color:var(--blue);color:#fff}
+.lbl small{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}
+.lbl.on small{color:var(--soft)}
+.lbl.side{transform:translate(0,-50%);text-align:left;display:flex;gap:8px;align-items:center}
+.lbl.side small{margin:0}
+.lbl.sideL{transform:translate(-100%,-50%);display:flex;gap:8px;align-items:center;flex-direction:row-reverse}
+.lbl.sideL small{margin:0}
+</style></head>
+<body>
+<div class="grid"></div>
+<svg id="wires" width="1080" height="1350"></svg>
+
+<div class="brand"><div class="mark"><img class="av" src="media/lorenzo.png" alt="">Lorenzo Capone</div><div class="tag">A system for Claude Code</div></div>
+<h1 id="h1">9 AI agents for your YouTube videos</h1>
+<div class="sub">One map from idea to upload. Every handoff is a file you can check.</div>
+
+<div class="stats"><span><b>8</b> stages</span><span><b>9</b> agents</span><span><b>4</b> approvals</span><span class="sp"></span><span><b>2h 58m</b> per video</span></div>
+
+<div class="ph" id="p1"><span>Set up &amp; research</span></div>
+<div class="ph" id="p2"><span>Write</span></div>
+<div class="ph" id="p3"><span>Edit</span></div>
+<div class="ph" id="p4"><span>Finish</span></div>
+
+<!-- row 1 -->
+<div class="card L" id="c1"><div class="hd"><span class="n">01</span><h2>Setup</h2><span class="st done">Runs once</span></div>
+  <div class="two">
+    <div><h3>Setup</h3><p>Builds the workspace and saves your stack in config.md.</p></div>
+    <div><h3>Computer Check</h3><p>Checks the tools. Installs only after your yes.</p></div>
+  </div>
+  <div class="pv chips"><span>Python</span><span>ffmpeg</span><span>Node.js</span><span>Whisper</span></div>
+</div>
+<div class="card R" id="c2"><div class="hd"><span class="n">02</span><h2>Ideas</h2><span class="st done">Done · 6m</span></div>
+  <div class="ag"><h3>Idea Scout</h3><p>Finds today’s outliers on vidIQ and says why each one worked.</p></div>
+  <div class="pv"><div class="th" style="background-image:url(media/b01.jpg)"><em>6.1×</em></div><div class="th" style="background-image:url(media/b09.jpg)"><em>4.4×</em></div><div class="th sel" style="background-image:url(media/b03.jpg)"><em>3.8×</em></div><div class="meta"><b>5 outliers</b>never repeats</div></div>
+</div>
+<!-- row 2 -->
+<div class="card R" id="c3"><div class="hd"><span class="n">03</span><h2>Packaging</h2><span class="st done">Done · 9m</span></div>
+  <div class="ag"><h3>Title &amp; Thumbnail</h3><p>Writes both as one promise and scores every option.</p></div>
+  <div class="pv"><div class="th" style="width:80px;height:45px;background-image:url(media/thumb-main.jpg);filter:saturate(.8)"></div><div style="font-size:14px;line-height:1.3">How I make €10,000 a month<br>with AI automations</div><div class="meta"><b>92</b>score</div></div>
+</div>
+<div class="card L" id="c4"><div class="hd"><span class="n">04</span><h2>Script</h2><span class="st done">Done · 38m</span></div>
+  <div class="ag"><h3>Scriptwriting</h3><p>Turns your brain dump into a script in your own words.</p></div>
+  <div class="pv"><div class="quote">“Last December I had a full-time job and zero subscribers.”<br><span class="gap">[3 gaps for you to fill]</span></div></div>
+</div>
+<!-- row 3 -->
+<div class="card L on" id="c5"><div class="hd"><span class="n">05</span><h2>Raw cut</h2><span class="st run">Cutting · 52m</span></div>
+  <div class="ag"><h3>Raw Cut</h3><p>Keeps the last clean take. Removes false starts and filler.</p></div>
+  <div class="pv"><div class="tl">
+    <div class="lane"><span style="flex:22"></span><span class="x" style="flex:5"></span><span style="flex:30"></span><span class="x" style="flex:4"></span><span style="flex:18"></span><span class="x" style="flex:6"></span><span style="flex:26"></span><span class="x" style="flex:3"></span><span style="flex:14"></span></div>
+    <div class="lane a"><span style="flex:22"></span><span class="x" style="flex:5"></span><span style="flex:30"></span><span class="x" style="flex:4"></span><span style="flex:18"></span><span class="x" style="flex:6"></span><span style="flex:26"></span><span class="x" style="flex:3"></span><span style="flex:14"></span></div>
+    <div class="phd"></div></div><div class="meta"><b>41:12 → 12:04</b>38 cuts</div></div>
+</div>
+<div class="card R" id="c6"><div class="hd"><span class="n">06</span><h2>Brand kit</h2><span class="st done">Runs once</span></div>
+  <div class="ag"><h3>Brand Kit</h3><p>Sets colours, fonts, motion and sound for every video.</p></div>
+  <div class="pv"><span class="sw" style="background:#0A0A0A"></span><span class="sw" style="background:#3D5AFE"></span><span class="sw" style="background:#CFCFCF"></span><span class="sw" style="background:#fff"></span><span class="aa">Aa</span><div class="meta"><b>Inter</b>ease-out · 240ms</div></div>
+</div>
+<!-- row 4 -->
+<div class="card R" id="c7"><div class="hd"><span class="n">07</span><h2>Motion</h2><span class="st">Queued · 49m</span></div>
+  <div class="ag"><h3>Motion Graphics</h3><p>B-roll and overlays timed to your words, built in Remotion.</p></div>
+  <div class="pv"><div class="th" style="width:60px;height:34px;background-image:url(media/b06.jpg)"></div><div class="th" style="width:60px;height:34px;background-image:url(media/b05.jpg)"></div><div class="th" style="width:60px;height:34px;background-image:url(media/b10.jpg)"></div><div class="meta"><b>4K MP4</b>ProRes 4444</div></div>
+</div>
+<div class="card L" id="c8"><div class="hd"><span class="n">08</span><h2>Publish</h2><span class="st">Queued · 24m</span></div>
+  <div class="ag"><h3>Tags, Description &amp; Timestamps</h3><p>Writes it all from what you actually say.</p></div>
+  <div class="pv" style="gap:14px"><span class="check"><b></b>Description</span><span class="check"><b></b>Chapters</span><span class="check"><b></b>Tags</span></div>
+</div>
+
+<div class="cta">Comment <span class="chip">VIDEO</span> and I’ll send you the system.</div>
+
+<script>
+const TOP=262,H=204,GV=38;
+const rows=[[1,2],[4,3],[5,6],[8,7]];
+rows.forEach((r,i)=>{r.forEach(n=>{document.getElementById('c'+n).style.top=(TOP+i*(H+GV))+'px'});
+  const p=document.getElementById('p'+(i+1));p.style.top=(TOP+i*(H+GV))+'px';p.style.height=H+'px'});
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('wires');
+const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+const box=n=>{const e=document.getElementById('c'+n);return{x:e.offsetLeft,y:e.offsetTop,w:e.offsetWidth,h:e.offsetHeight}};
+const lbl=(x,y,html,cls='')=>{const d=document.createElement('div');d.className='lbl '+cls;d.style.left=x+'px';d.style.top=y+'px';d.innerHTML=html;document.body.appendChild(d)};
+const dot=(x,y,on)=>mk('circle',{cx:x,cy:y,r:3,fill:on?'#3D5AFE':'#0A0A0A',stroke:on?'#8FA0FF':'#CFCFCF','stroke-width':1});
+const arrow=(x,y,dir,on)=>{const s=4.5;const p=dir==='r'?`M${x-s} ${y-s} L${x} ${y} L${x-s} ${y+s}`:dir==='l'?`M${x+s} ${y-s} L${x} ${y} L${x+s} ${y+s}`:`M${x-s} ${y-s} L${x} ${y} L${x+s} ${y-s}`;
+  mk('path',{d:p,fill:'none',stroke:on?'#3D5AFE':'#CFCFCF','stroke-width':1.2,'stroke-linecap':'round','stroke-linejoin':'round'})};
+// horizontal links
+function hlink(a,b,file,note,on){const A=box(a),B=box(b);const y=A.y+H/2;const ltr=A.x<B.x;
+  const x1=ltr?A.x+A.w:A.x,x2=ltr?B.x:B.x+B.w;const c=on?'#3D5AFE':'#3A3A3A';
+  mk('line',{x1,y1:y,x2,y2:y,stroke:c,'stroke-width':1});dot(x1,y,on);arrow(x2-(ltr?2:-2),y,ltr?'r':'l',on);
+  lbl((x1+x2)/2,y-20,`<span class="file">${file}</span>`,on?'on':'');if(note)lbl((x1+x2)/2,y+19,`<small>${note}</small>`,on?'on':'')}
+// vertical links (from bottom of a to top of b)
+function vlink(a,b,file,note,on,side){const A=box(a),B=box(b);const x=side==='L'?A.x+70:A.x+A.w-70;const y1=A.y+A.h,y2=B.y;const c=on?'#3D5AFE':'#3A3A3A';
+  mk('line',{x1:x,y1,x2:x,y2,stroke:c,'stroke-width':1});dot(x,y1,on);arrow(x,y2-2,'d',on);
+  lbl(x+(side==='L'?16:-16),(y1+y2)/2,`<span class="file">${file}</span><small>${note}</small>`,(side==='L'?'side ':'sideL ')+(on?'on':''))}
+hlink(1,2,'config.md','',false);
+vlink(2,3,'ideas/drop.md','you pick one',false,'R');
+hlink(3,4,'title.md','approved',false);
+vlink(4,5,'script.md','approved · handed to Raw Cut',true,'L');
+hlink(5,6,'cut.xml','you review',false);
+vlink(6,7,'style.json','sets the look',false,'R');
+hlink(7,8,'timeline.xml','',false);
+// fit headline
+const h1=document.getElementById('h1');let fs=58;const w=()=>{const r=document.createRange();r.selectNodeContents(h1);return r.getBoundingClientRect().width};
+document.fonts.ready.then(()=>{while(w()>918&&fs>50){fs--;h1.style.fontSize=fs+'px'}});
+</script>
+</body></html>

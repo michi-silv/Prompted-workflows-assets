@@ -1,0 +1,17 @@
+{
+  "name": "prompted-motion",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render:network": "remotion render AgentNetwork out/agent-network-loop.mp4 --codec=h264 --muted",
+    "render:blueprint": "remotion render WorkflowBlueprint out/workflow-blueprint-loop.mp4 --codec=h264 --muted"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@remotion/paths": "4.0.547",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.547"
+  }
+}

@@ -33,7 +33,8 @@ Premium and visual come first. A map should look like a carefully designed produ
 Always running underneath: the centrepiece drifts and pulses, a soft glow moves behind it, and a light keeps travelling around the CTA border. Every effect's exact settings live in the skill's `references/motion-playbook.md`.
 
 ## Folder layout
-One folder per map, named `YYYY-MM-DD_<slug>`:
+`Reference/` holds the first map, the approved standard for look and motion: start there to see what a finished map looks like.
+Every new map gets its own folder, named `YYYY-MM-DD_<slug>`, with the same structure:
 ```
 Animated System Map/
   README.md
@@ -67,7 +68,7 @@ Text, stages and timings are set in the layout HTML and `post.config.tsx`. After
 ## Maps
 | Date | Map | Keyword | Palette | Files |
 |---|---|---|---|---|
-| 2026-11-25 | 6 AI agents for your YouTube videos | PROMPTED | YouTube Red | to be added |
+| 2026-11-25 | 6 AI agents for your YouTube videos | PROMPTED | YouTube Red | [`Reference/`](Reference/) |
 
 ## Notes
 - Numbers inside a map (minutes, cuts, scores, follower counts) come from the brief. Check them before posting.

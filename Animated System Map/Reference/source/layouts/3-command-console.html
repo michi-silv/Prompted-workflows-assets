@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Prompted Command Console</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.app{position:absolute;left:32px;right:32px;top:216px;height:972px;border:1px solid var(--line);border-radius:20px;background:#0D0D0D;overflow:hidden;
+  box-shadow:0 40px 120px -60px rgba(61,90,254,.45)}
+.top{height:60px;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--line-soft)}
+.crumb{font-size:14px;color:var(--mute);white-space:nowrap}
+.crumb b{font-weight:400;color:#fff}
+.cmd{flex:1;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--well);display:flex;align-items:center;gap:10px;padding:0 12px;font:400 14px var(--mono);color:#fff}
+.cmd .p{color:var(--blue)}
+.cmd .arg{color:var(--soft)}
+.cmd .caret{width:8px;height:17px;background:#fff;opacity:.85;margin-left:-4px}
+.cmd .k{margin-left:auto;font:400 12px var(--mono);color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.chips{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line-soft)}
+.chips span{font:400 13px var(--mono);color:var(--soft);border:1px solid var(--line);border-radius:7px;padding:3px 9px}
+.chips span.on{border-color:var(--blue);color:#fff;background:rgba(61,90,254,.16)}
+.chips span.dn{color:var(--mute)}
+.cols{display:flex;gap:16px;padding:16px;height:calc(100% - 60px - 50px)}
+
+/* sidebar */
+.side{width:232px;flex:none;display:flex;flex-direction:column}
+.h{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;margin:0 4px 8px}
+.it{position:relative;padding:9px 12px 10px;border-radius:12px;border:1px solid transparent}
+.it + .it{margin-top:2px}
+.it .r1{display:flex;align-items:baseline;gap:9px}
+.it .r1 .num{font-size:12.5px}
+.it .r1 h2{font-size:20px;font-weight:500;flex:1;line-height:1.25}
+.it .r1 .st{font-size:12px}
+.it .r1 .st::before{margin-right:0}
+.it .ag{font-size:17px;font-weight:500;color:var(--soft);margin:2px 0 0 31px;line-height:1.3}
+.it .ag span{display:block}
+.it .m{font-size:12.5px;color:var(--mute);margin:1px 0 0 31px}
+.it.on{background:rgba(61,90,254,.10);border-color:var(--blue)}
+.it.on .ag{color:#fff}
+.it.on .num{color:#fff}
+.it.on .m{color:var(--soft)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--soft);flex:none;align-self:center}
+.dot.q{background:#4A4A4A}
+.dot.r{background:var(--blue);box-shadow:0 0 8px var(--blue)}
+
+/* main */
+.main{width:476px;flex:none;display:flex;flex-direction:column;gap:12px}
+.mon{position:relative;height:292px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000 url(media/frame.png) center/cover}
+.mon::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 60%,rgba(0,0,0,.6))}
+.mon .tl1,.mon .tr1{position:absolute;top:10px;z-index:2;font:400 12.5px var(--mono);background:rgba(10,10,10,.72);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:2px 7px}
+.mon .tl1{left:10px;color:var(--soft)}
+.mon .tr1{right:10px;color:#fff}
+.mon .cap{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:2;font-size:15px;background:rgba(10,10,10,.72);padding:4px 10px;border-radius:6px;white-space:nowrap}
+.mon .scr{position:absolute;left:12px;right:12px;bottom:14px;height:3px;border-radius:3px;background:rgba(255,255,255,.28);z-index:2}
+.mon .scr span{position:absolute;left:0;top:0;bottom:0;width:61%;background:var(--blue);border-radius:3px}
+.mon .scr span::after{content:"";position:absolute;right:-5px;top:-3.5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--blue)}
+.pn{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px}
+.pn .ph{display:flex;align-items:baseline;justify-content:space-between}
+.pn .ph h2{font-size:20px;font-weight:500}
+.pn .ph span{font-size:13px;color:var(--mute)}
+.ruler{display:flex;justify-content:space-between;font:400 11.5px var(--mono);color:var(--mute);margin:10px 0 6px 30px}
+.trk{position:relative}
+.tr{display:flex;align-items:center;gap:8px;height:20px}
+.tr + .tr{margin-top:4px}
+.tr i{width:22px;font:400 11.5px var(--mono);font-style:normal;color:var(--mute)}
+.ln{flex:1;display:flex;gap:2px;height:100%}
+.ln span{border-radius:3px;background:#2E2E2E}
+.v1 span{background:#3A3A3A;border-top:1px solid #5A5A5A}
+.v2 span{background:transparent;border:1px dashed #3A3A3A}
+.v2 span.g{border:0}
+.ln span.x{background:rgba(61,90,254,.26);box-shadow:inset 0 0 0 1px #3D5AFE;border:0}
+.wave{flex:1;height:100%;display:flex;align-items:center;gap:1px}
+.wave b{flex:1;background:#5A5A5A;border-radius:1px}
+.wave b.x{background:#3D5AFE}
+.a2 span{background:#202020}
+.play{position:absolute;top:-4px;bottom:-2px;width:1px;background:#fff;left:calc(30px + (100% - 30px) * .61);box-shadow:0 0 6px rgba(255,255,255,.7)}
+.play::before{content:"";position:absolute;top:-5px;left:-4px;border:4.5px solid transparent;border-top-color:#fff}
+.log{margin-top:8px}
+.log div{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);padding:6px 0;border-top:1px solid var(--line-soft)}
+.log div:first-child{border-top:0}
+.log code{font:400 12.5px var(--mono);color:var(--mute);width:46px}
+.log em{font-style:normal;flex:1}
+.log s{text-decoration:none;font:400 12.5px var(--mono);color:#fff}
+.hand{display:flex;align-items:center;gap:12px}
+.hand p{flex:1;font-size:14px;color:var(--soft);line-height:1.35}
+.hand p b{color:#fff;font-weight:500}
+.btn{font-size:14px;font-weight:500;border-radius:9px;padding:8px 14px;white-space:nowrap}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:0 0 18px rgba(61,90,254,.45)}
+.btn.sec{border:1px solid var(--line);color:var(--soft)}
+
+/* export + approvals */
+.ex{display:flex;gap:6px;margin-top:10px}
+.ex span{flex:1;text-align:center;font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 0}
+.ex span.on{border-color:var(--blue);color:#fff;background:rgba(61,90,254,.12)}
+.ap{margin-top:8px}
+.ap div{display:flex;align-items:center;gap:9px;font-size:14px;padding:4px 0}
+.ap span{margin-left:auto;font-size:12.5px;color:var(--mute)}
+.ap i{width:15px;height:15px;border-radius:50%;border:1px solid var(--soft);display:grid;place-items:center}
+.ap i::after{content:"";width:6px;height:3px;border-left:1.2px solid #fff;border-bottom:1.2px solid #fff;transform:rotate(-45deg) translate(.5px,-.5px)}
+.ap .now i{border-color:var(--blue);box-shadow:0 0 8px rgba(61,90,254,.6)}
+.ap .now i::after{width:5px;height:5px;border:0;border-radius:50%;background:var(--blue);transform:none}
+.ap .now span{color:#fff}
+/* right */
+.rt{flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:10px}
+.kpi div{font-size:12.5px;color:var(--mute)}
+.kpi b{display:block;font-size:27px;font-weight:300;color:#fff;letter-spacing:-.01em;line-height:1.15}
+.lib{display:flex;flex-direction:column}
+.li{padding:9px 0;border-top:1px solid var(--line-soft)}
+.li:first-of-type{border-top:0}
+.li .t{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#fff}
+.li .t .file{font-size:11.5px;padding:0 5px}
+.li .row{display:flex;gap:5px;margin-top:7px;align-items:center}
+.th{height:30px;width:52px;border-radius:5px;border:1px solid var(--line);background-size:cover;background-position:center;flex:none}
+.th.sel{border-color:var(--blue)}
+.li p{font-size:13.5px;color:var(--soft);margin-top:5px;line-height:1.35}
+.sw{width:22px;height:22px;border-radius:6px;border:1px solid var(--line)}
+</style></head>
+<body>
+<div class="brand"><div class="mark"><img class="av" src="media/lorenzo.png" alt="">Lorenzo Capone</div><div class="tag">A system for Claude Code</div></div>
+<h1 id="h1">9 AI agents for your YouTube videos</h1>
+<div class="sub">Type one command. The agents handle the rest, and wait for your OK.</div>
+
+<div class="app">
+  <div class="top">
+    <div class="crumb">Videos / <b>€10,000 a month</b></div>
+    <div class="cmd"><span class="p">›</span>/rawcut <span class="arg">take-03.mp4 --export premiere</span><span class="caret"></span><span class="k">⏎ run</span></div>
+  </div>
+  <div class="chips"><span class="dn">/setup</span><span class="dn">/check</span><span class="dn">/ideas</span><span class="dn">/title</span><span class="dn">/script</span><span class="on">/rawcut</span><span>/brandkit</span><span>/broll</span><span>/metadata</span></div>
+
+  <div class="cols">
+    <!-- sidebar: 8 sections, 9 agents -->
+    <div class="side">
+      <div class="h"><span>Pipeline</span><span>8 sections · 9 agents</span></div>
+      <div class="it"><div class="r1"><span class="num">01</span><h2>Setup</h2><span class="dot"></span></div><div class="ag"><span>Setup</span><span>Computer Check</span></div><div class="m">config.md · tools ready</div></div>
+      <div class="it"><div class="r1"><span class="num">02</span><h2>Ideas</h2><span class="dot"></span></div><div class="ag">Idea Scout</div><div class="m">5 outliers · picked #3</div></div>
+      <div class="it"><div class="r1"><span class="num">03</span><h2>Packaging</h2><span class="dot"></span></div><div class="ag">Title &amp; Thumbnail</div><div class="m">title.md · score 92</div></div>
+      <div class="it"><div class="r1"><span class="num">04</span><h2>Script</h2><span class="dot"></span></div><div class="ag">Scriptwriting</div><div class="m">script.md · approved</div></div>
+      <div class="it on"><div class="r1"><span class="num">05</span><h2>Raw cut</h2><span class="dot r"></span></div><div class="ag">Raw Cut</div><div class="m">Cutting · 38 cuts so far</div></div>
+      <div class="it"><div class="r1"><span class="num">06</span><h2>Brand kit</h2><span class="dot"></span></div><div class="ag">Brand Kit</div><div class="m">style.json · ready</div></div>
+      <div class="it"><div class="r1"><span class="num">07</span><h2>Motion</h2><span class="dot q"></span></div><div class="ag">Motion Graphics</div><div class="m">Queued · needs cut.xml</div></div>
+      <div class="it"><div class="r1"><span class="num">08</span><h2>Publish</h2><span class="dot q"></span></div><div class="ag">Tags, Description<br>&amp; Timestamps</div><div class="m">Queued · metadata.md</div></div>
+    </div>
+
+    <!-- main: edit preview -->
+    <div class="main">
+      <div class="mon"><span class="tl1">take-03.mp4 · 4K</span><span class="tr1">07:21 / 12:04</span><div class="cap">So I built an agent for every step.</div><div class="scr"><span></span></div></div>
+      <div class="pn">
+        <div class="ph"><h2>Timeline</h2><span>41:12 raw → 12:04 cut</span></div>
+        <div class="ruler"><span>00:00</span><span>03:00</span><span>06:00</span><span>09:00</span><span>12:04</span></div>
+        <div class="trk">
+          <div class="tr"><i>V2</i><div class="ln v2"><span class="g" style="flex:10"></span><span style="flex:12"></span><span class="g" style="flex:24"></span><span style="flex:10"></span><span class="g" style="flex:22"></span><span style="flex:14"></span><span class="g" style="flex:20"></span><span style="flex:9"></span><span class="g" style="flex:6"></span></div></div>
+          <div class="tr"><i>V1</i><div class="ln v1"><span style="flex:22"></span><span class="x" style="flex:4"></span><span style="flex:30"></span><span class="x" style="flex:3"></span><span style="flex:18"></span><span class="x" style="flex:5"></span><span style="flex:26"></span><span class="x" style="flex:3"></span><span style="flex:16"></span></div></div>
+          <div class="tr"><i>A1</i><div class="wave" id="wave"></div></div>
+          <div class="tr"><i>A2</i><div class="ln a2"><span style="flex:1"></span></div></div>
+          <div class="play"></div>
+        </div>
+        <div class="log">
+          <div><code>00:42</code><em>False start, kept the second take</em><s>−0:06</s></div>
+          <div><code>03:18</code><em>Breath and “um” before the hook</em><s>−0:02</s></div>
+          <div><code>07:55</code><em>Off-camera chatter</em><s>−0:48</s></div>
+          <div><code>09:31</code><em>Repeated sentence, kept the last one</em><s>−0:11</s></div>
+        </div>
+      </div>
+      <div class="pn">
+        <div class="ph"><h2>Export</h2><span>opens in your editor</span></div>
+        <div class="ex"><span class="on">Premiere</span><span>Resolve</span><span>Final Cut</span><span>CapCut</span></div>
+      </div>
+      <div class="pn hand">
+        <p><b>Next: Motion Graphics</b><br>gets cut.xml and script.md after your OK.</p>
+        <span class="btn sec">Open in Premiere</span><span class="btn pri">Approve cut</span>
+      </div>
+    </div>
+
+    <!-- right: metrics + library -->
+    <div class="rt">
+      <div class="pn">
+        <div class="ph"><h2>This video</h2></div>
+        <div class="kpi">
+          <div><b>12:04</b>final length</div>
+          <div><b>38</b>cuts made</div>
+          <div><b>29:08</b>removed</div>
+          <div><b>2h 58m</b>idea to upload</div>
+        </div>
+      </div>
+      <div class="pn">
+        <div class="ph"><h2>Approvals</h2><span>3 of 4</span></div>
+        <div class="ap"><div><i></i>Idea<span>picked</span></div><div><i></i>Title<span>approved</span></div><div><i></i>Script<span>approved</span></div><div class="now"><i></i>Cut<span>waiting for you</span></div></div>
+      </div>
+      <div class="pn lib">
+        <div class="ph"><h2>Library</h2><span>handoffs</span></div>
+        <div class="li" style="margin-top:6px"><div class="t">Idea drop <span class="file">02</span></div><div class="row"><div class="th" style="background-image:url(media/b01.jpg)"></div><div class="th" style="background-image:url(media/b09.jpg)"></div><div class="th sel" style="background-image:url(media/b03.jpg)"></div></div></div>
+        <div class="li"><div class="t">title.md <span class="file">03</span></div><div class="row"><div class="th" style="background-image:url(media/thumb-main.jpg);filter:saturate(.8)"></div><p style="margin:0;font-size:13px">How I make €10,000 a month with AI automations</p></div></div>
+        <div class="li"><div class="t">style.json <span class="file">06</span></div><div class="row"><span class="sw" style="background:#0A0A0A"></span><span class="sw" style="background:#3D5AFE"></span><span class="sw" style="background:#CFCFCF"></span><span class="sw" style="background:#fff"></span><span style="font-size:13px;color:var(--soft);margin-left:4px">Inter</span></div></div>
+        <div class="li"><div class="t">B-roll plan <span class="file">07</span></div><div class="row"><div class="th" style="background-image:url(media/b06.jpg)"></div><div class="th" style="background-image:url(media/b05.jpg)"></div><div class="th" style="background-image:url(media/b10.jpg)"></div></div></div>
+        <div class="li"><div class="t">metadata.md <span class="file">08</span></div><p>Description · Chapters · Tags</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cta">Comment <span class="chip">VIDEO</span> and I’ll send you the system.</div>
+
+<script>
+let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const w=document.getElementById('wave');const cuts=[[.215,.25],[.5,.525],[.68,.72],[.94,.96]];
+for(let i=0;i<120;i++){const t=i/120;const b=document.createElement('b');const env=.35+.65*Math.abs(Math.sin(i*.37))*rnd();
+  b.style.height=Math.max(10,env*100)+'%';if(cuts.some(([a,c])=>t>=a&&t<c))b.className='x';w.appendChild(b)}
+const h1=document.getElementById('h1');let fs=58;const W=()=>{const r=document.createRange();r.selectNodeContents(h1);return r.getBoundingClientRect().width};
+document.fonts.ready.then(()=>{while(W()>918&&fs>50){fs--;h1.style.fontSize=fs+'px'}});
+</script>
+</body></html>

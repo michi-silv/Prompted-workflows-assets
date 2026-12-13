@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Prompted Agent Network</title>
+<link rel="stylesheet" href="common.css">
+<style>
+/* red + black palette for the YouTube edit */
+:root{--blue:#FF0033;--blue-soft:rgba(255,0,51,.14);--accent-light:#FF5C77}
+.cta .chip{border-color:#FF0033;background:rgba(255,0,51,.12);box-shadow:0 0 0 4px rgba(255,0,51,.10),0 0 26px rgba(255,0,51,.40)}
+.cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 -20px 60px -40px rgba(255,0,51,.5)}
+.st.run::before{box-shadow:0 0 8px #FF0033}
+
+/* header: channel + subscribers */
+.subs{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 10px}
+.subs b{font-weight:500;color:#fff}
+
+#fx{position:absolute;left:0;top:0}
+#wires{position:absolute;left:0;top:0;overflow:visible}
+
+/* stage cards: three per side, equal size, filling both columns */
+.co{position:absolute;width:276px;height:309px;padding:15px 16px 15px;background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
+.co.l{left:32px}
+.co.r{left:772px}
+.co.active{border-color:rgba(255,0,51,.55)}
+.co h2{display:flex;align-items:baseline;gap:10px;font-size:21px;font-weight:500;line-height:1.2}
+.co h2 .num{font-size:14px}
+.co.active h2 .num{color:var(--blue)}
+.co .ag{margin-top:6px}
+.co .ag h3{font-size:16px;font-weight:400;color:var(--soft);line-height:1.3;white-space:nowrap}
+.co .pv{flex:1;display:flex;align-items:center;min-height:0;padding:12px 0}
+.co .out{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.co.active .out .file{border-color:var(--blue);color:#fff}
+
+.th{border-radius:7px;border:1px solid var(--line);background-size:cover;background-position:center;flex:none;position:relative}
+.th.sel{border-color:var(--blue);box-shadow:0 0 0 2px rgba(255,0,51,.25)}
+
+/* 01 outliers: ranked rows */
+.rank{display:flex;flex-direction:column;gap:9px;width:100%}
+.rank .row{display:flex;align-items:center;gap:10px}
+.rank .th{width:76px;height:43px}
+.rank .meter{flex:1;height:6px;border-radius:3px;background:#262626;position:relative}
+.rank .meter i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#5C5C5C}
+.rank .row.sel .meter i{background:var(--blue);box-shadow:0 0 10px rgba(255,0,51,.6)}
+.rank em{font:500 12.5px var(--mono);font-style:normal;color:var(--soft);width:34px;text-align:right}
+.rank .row.sel em{color:#fff}
+
+/* 02 thumbnail with score */
+.big{position:relative;width:100%}
+.big .th{width:100%;height:136px;filter:saturate(.9)}
+.gauge{position:absolute;right:-6px;bottom:-14px;width:64px;height:64px;border-radius:50%;background:#0D0D0D;box-shadow:0 0 0 1px var(--line)}
+.gauge svg{position:absolute;inset:0}
+.gauge b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:300}
+
+/* 03 script */
+.quote{width:100%;border-left:1px solid var(--line);padding-left:12px}
+.skl{display:flex;flex-direction:column;gap:9px;padding:2px 0 12px}
+.skl i{display:block;height:8px;border-radius:4px;background:#2E2E2E}
+.gaps{display:flex;gap:6px}
+.gap{display:inline-block;font:400 12px var(--mono);color:var(--soft);border:1px dashed var(--line);border-radius:4px;padding:1px 6px}
+
+/* 04 raw cut: monitor + timeline */
+.edit{width:100%;display:flex;flex-direction:column;gap:8px}
+.mon{position:relative;height:96px;border-radius:9px;border:1px solid var(--line);background:#000 url(media/frame.png) center/cover}
+.mon::after{content:"";position:absolute;inset:0;border-radius:9px;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.55))}
+.mon .scr{position:absolute;left:10px;right:10px;bottom:9px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);z-index:1}
+.mon .scr span{position:absolute;left:0;top:0;bottom:0;width:58%;border-radius:2px;background:var(--blue)}
+.tl{width:100%;display:flex;flex-direction:column;gap:4px;padding:7px;border:1px solid var(--line-soft);border-radius:9px;background:var(--well);position:relative}
+.lane{display:flex;gap:2px;height:10px}
+.lane span{border-radius:2px;background:#3A3A3A}
+.lane span.a{background:#2A2A2A}
+.lane span.x{background:rgba(255,0,51,.28);box-shadow:inset 0 0 0 1px #FF0033}
+.ph{position:absolute;top:4px;bottom:4px;width:1px;background:#fff;left:58%;box-shadow:0 0 6px #fff}
+
+/* 05 b-roll: clip grid */
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.grid4 .th{width:100%;height:66px}
+
+/* 06 ship: checks + chapter bar */
+.ship{width:100%;display:flex;flex-direction:column;gap:14px}
+.list{display:flex;flex-direction:column;gap:9px}
+.list .check{font-size:14.5px}
+.chap{display:flex;gap:3px;height:6px}
+.chap span{border-radius:3px;background:#3A3A3A}
+
+.core{position:absolute;left:540px;top:734px;transform:translate(-50%,-50%)}
+.core .sq{width:80px;height:56px;display:grid;place-items:center;filter:drop-shadow(0 0 18px rgba(255,0,51,.55))}
+
+.gate{position:absolute;left:344px;width:392px;top:236px;padding:18px 20px 20px}
+.gate h2,.time h2{font-size:21px;font-weight:500;display:flex;justify-content:space-between;align-items:baseline}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;position:relative}
+.steps::before{content:"";position:absolute;left:12.5%;right:12.5%;top:15px;height:1px;background:var(--line)}
+.steps div{text-align:center;position:relative}
+.steps i{display:grid;place-items:center;width:31px;height:31px;margin:0 auto;border-radius:50%;background:var(--panel);border:1px solid var(--line)}
+.steps i::after{content:"";width:8px;height:4px;border-left:1.3px solid var(--soft);border-bottom:1.3px solid var(--soft);transform:rotate(-45deg) translate(1px,-1px)}
+.steps .now i{border-color:var(--blue);box-shadow:0 0 12px rgba(255,0,51,.5)}
+.steps .now i::after{width:8px;height:8px;border:0;border-radius:50%;background:var(--blue);transform:none}
+.steps b{display:block;font-size:14.5px;font-weight:500;margin-top:9px}
+
+.time{position:absolute;left:344px;width:392px;top:1094px;height:102px;padding:18px 20px}
+.time .val{font-size:30px;font-weight:300;letter-spacing:-.01em}
+.bar{display:flex;gap:3px;margin-top:12px;height:8px}
+.bar span{border-radius:3px;background:#2C2C2C}
+.bar span.d{background:#5C5C5C}
+.bar span.on{background:var(--blue);box-shadow:0 0 10px rgba(255,0,51,.55)}
+</style></head>
+<body>
+<canvas id="fx" width="1080" height="1350"></canvas>
+<svg id="wires" width="1080" height="1350"></svg>
+
+<div class="brand"><div class="mark"><img class="av" src="media/lorenzo.png" alt="">Lorenzo Capone</div>
+  <div class="subs"><svg viewBox="0 0 68 48" width="22" height="16" aria-label="YouTube"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#FF0033"/><path d="M45 24 27 14v20z" fill="#fff"/></svg><b>9K</b> subscribers</div></div>
+<h1 id="h1">6 AI agents for your YouTube videos</h1>
+<div class="sub">They research, write and edit. You approve what matters.</div>
+
+<!-- left column -->
+<div class="co l" data-n="0">
+  <h2><span class="num">01</span>Find the idea</h2>
+  <div class="ag"><h3>Idea Scout</h3></div>
+  <div class="pv"><div class="rank">
+    <div class="row"><div class="th" style="background-image:url(media/b01.jpg)"></div><div class="meter"><i style="width:100%"></i></div><em>6.1×</em></div>
+    <div class="row"><div class="th" style="background-image:url(media/b09.jpg)"></div><div class="meter"><i style="width:72%"></i></div><em>4.4×</em></div>
+    <div class="row sel"><div class="th sel" style="background-image:url(media/b03.jpg)"></div><div class="meter"><i style="width:62%"></i></div><em>3.8×</em></div>
+  </div></div>
+  <div class="out"><span class="file">ideas/drop.md</span></div>
+</div>
+<div class="co l" data-n="1">
+  <h2><span class="num">02</span>Package it</h2>
+  <div class="ag"><h3>Title &amp; Thumbnail</h3></div>
+  <div class="pv"><div class="big"><div class="th" style="background-image:url(media/thumb-main.jpg)"></div>
+    <div class="gauge"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#2C2C2C" stroke-width="4"/><circle cx="32" cy="32" r="26" fill="none" stroke="#FF0033" stroke-width="4" stroke-linecap="round" stroke-dasharray="150.3 163.4" transform="rotate(-90 32 32)"/></svg><b>92</b></div></div></div>
+  <div class="out"><span class="file">title.md</span></div>
+</div>
+<div class="co l" data-n="2">
+  <h2><span class="num">03</span>Write it</h2>
+  <div class="ag"><h3>Scriptwriting</h3></div>
+  <div class="pv"><div class="quote"><div class="skl"><i style="width:96%"></i><i style="width:74%"></i><i style="width:88%"></i><i style="width:64%"></i><i style="width:92%"></i><i style="width:52%"></i></div><div class="gaps"><span class="gap">+ hook</span><span class="gap">+ 2 gaps</span></div></div></div>
+  <div class="out"><span class="file">script.md</span></div>
+</div>
+
+<!-- right column -->
+<div class="co r active" data-n="3">
+  <h2><span class="num">04</span>Cut the take</h2>
+  <div class="ag"><h3>Raw Cut</h3></div>
+  <div class="pv"><div class="edit"><div class="mon"><div class="scr"><span></span></div></div>
+    <div class="tl"><div class="lane"><span style="flex:22"></span><span class="x" style="flex:5"></span><span style="flex:30"></span><span class="x" style="flex:4"></span><span style="flex:18"></span><span class="x" style="flex:6"></span><span style="flex:26"></span><span class="x" style="flex:3"></span><span style="flex:14"></span></div><div class="lane"><span class="a" style="flex:22"></span><span class="x" style="flex:5"></span><span class="a" style="flex:30"></span><span class="x" style="flex:4"></span><span class="a" style="flex:18"></span><span class="x" style="flex:6"></span><span class="a" style="flex:26"></span><span class="x" style="flex:3"></span><span class="a" style="flex:14"></span></div><div class="ph"></div></div></div></div>
+  <div class="out"><span class="file">41:12 → 12:04</span><span class="st run">Cutting · 38 cuts</span></div>
+</div>
+<div class="co r" data-n="4">
+  <h2><span class="num">05</span>Add b-roll</h2>
+  <div class="ag"><h3>Motion Graphics</h3></div>
+  <div class="pv"><div class="grid4"><div class="th" style="background-image:url(media/b06.jpg)"></div><div class="th" style="background-image:url(media/b05.jpg)"></div><div class="th" style="background-image:url(media/b10.jpg)"></div><div class="th" style="background-image:url(media/b08.jpg)"></div></div></div>
+  <div class="out"><span class="file">timeline.xml</span></div>
+</div>
+<div class="co r" data-n="5">
+  <h2><span class="num">06</span>Ship it</h2>
+  <div class="ag"><h3>Tags, Description &amp; Timestamps</h3></div>
+  <div class="pv"><div class="ship"><div class="list"><span class="check"><b></b>Description</span><span class="check"><b></b>Chapters</span><span class="check"><b></b>Tags</span></div>
+    <div class="chap"><span style="flex:8"></span><span style="flex:14"></span><span style="flex:10"></span><span style="flex:18"></span><span style="flex:9"></span><span style="flex:12"></span></div></div></div>
+  <div class="out"><span class="file">metadata.md</span></div>
+</div>
+
+<div class="core"><div class="sq"><svg viewBox="0 0 68 48" width="80" height="56" aria-label="YouTube"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#FF0033"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></div></div>
+
+<div class="panel gate">
+  <h2>Approval</h2>
+  <div class="steps">
+    <div><i></i><b>Idea</b></div>
+    <div><i></i><b>Title</b></div>
+    <div><i></i><b>Script</b></div>
+    <div class="now"><i></i><b>Cut</b></div>
+  </div>
+</div>
+
+<div class="panel time">
+  <h2>Idea to upload <span class="val">2h 58m</span></h2>
+  <div class="bar">
+    <span class="d" style="flex:6"></span><span class="d" style="flex:9"></span><span class="d" style="flex:38"></span><span class="on" style="flex:52"></span><span style="flex:49"></span><span style="flex:24"></span>
+  </div>
+</div>
+
+<div class="cta">Comment <span class="chip">PROMPTED</span> and I’ll send you the system.</div>
+
+<script>
+const CX=540,CY=734,R=196;
+const RED='#FF0033',RED_L='#FF5C77';
+const ANG=[210,180,150,-30,0,30];
+function spread(sel,top,bottom){
+  const els=[...document.querySelectorAll(sel)];
+  const hs=els.map(e=>e.offsetHeight),sum=hs.reduce((a,b)=>a+b,0);
+  const gap=(bottom-top-sum)/(els.length-1);let y=top;
+  els.forEach((e,i)=>{e.style.top=y+'px';y+=hs[i]+gap});
+}
+function draw(){
+  spread('.co.l',236,1196);spread('.co.r',236,1196);
+  const svg=document.getElementById('wires');const NS='http://www.w3.org/2000/svg';svg.innerHTML='';
+  const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+  mk('defs',{}).innerHTML='<radialGradient id="g"><stop offset="0" stop-color="#FF0033" stop-opacity=".14"/><stop offset="1" stop-color="#FF0033" stop-opacity="0"/></radialGradient>';
+  mk('circle',{cx:CX,cy:CY,r:270,fill:'url(#g)'});
+  mk('circle',{cx:CX,cy:CY,r:R,fill:'none',stroke:'#3A3A3A','stroke-width':1});
+  mk('circle',{cx:CX,cy:CY,r:R+18,fill:'none',stroke:'#1E1E1E','stroke-width':1});
+  const ang=ANG.map(d=>d*Math.PI/180);
+  const aA=ang[3];
+  const arc=(r,a0,a1)=>`M${CX+Math.cos(a0)*r} ${CY+Math.sin(a0)*r} A${r} ${r} 0 0 1 ${CX+Math.cos(a1)*r} ${CY+Math.sin(a1)*r}`;
+  mk('path',{d:arc(R,aA-0.28,aA+0.28),fill:'none',stroke:RED,'stroke-width':1.5,'stroke-linecap':'round',style:'filter:drop-shadow(0 0 4px #FF0033)'});
+  document.querySelectorAll('.co').forEach(co=>{
+    const i=+co.dataset.n,a=ang[i],on=i===3,left=co.classList.contains('l');
+    const nx=CX+Math.cos(a)*R,ny=CY+Math.sin(a)*R;
+    const h=co.querySelector('h2');const ty=co.offsetTop+h.offsetTop+h.offsetHeight/2+1;
+    const ex=left?co.offsetLeft+co.offsetWidth+3:co.offsetLeft-3;
+    const gx=left?(i%2?326:318):(i%2?754:762);
+    const ox=CX+Math.cos(a)*(R+12),oy=CY+Math.sin(a)*(R+12);
+    const rr=8,dy=ty<oy?-1:1,dx=left?-1:1;
+    const d=Math.abs(ty-oy)<2*rr+1
+      ? `M${nx} ${ny} L${ox} ${oy} L${gx} ${oy} L${gx} ${ty} L${ex} ${ty}`
+      : `M${nx} ${ny} L${ox} ${oy} L${gx-dx*rr} ${oy} Q${gx} ${oy} ${gx} ${oy+dy*rr} L${gx} ${ty-dy*rr} Q${gx} ${ty} ${gx+dx*rr} ${ty} L${ex} ${ty}`;
+    mk('path',{d,fill:'none',stroke:on?RED:'#3A3A3A','stroke-width':1});
+    mk('circle',{cx:ex,cy:ty,r:2,fill:on?RED:'#8E8E8E'});
+    if(on)mk('circle',{cx:nx,cy:ny,r:11,fill:'rgba(255,0,51,.18)'});
+    mk('circle',{cx:nx,cy:ny,r:on?5.5:4.5,fill:on?RED:'#0A0A0A',stroke:on?RED_L:'#CFCFCF','stroke-width':1});
+  });
+  const h1=document.getElementById('h1');let fs=58;h1.style.fontSize=fs+'px';
+  const w=()=>{const r=document.createRange();r.selectNodeContents(h1);return r.getBoundingClientRect().width};
+  while(w()>918&&fs>50){fs-=1;h1.style.fontSize=fs+'px'}
+}
+draw();document.fonts.ready.then(draw);
+</script>
+</body></html>
