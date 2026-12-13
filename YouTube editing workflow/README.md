@@ -21,6 +21,7 @@ Everything made to promote and sell the **YouTube Video Editing Workflow** (also
 | `social/captions/` | Approved captions for the five launch videos. |
 | `website-videos/` | Three short clips from the YouTube Content Machine page: `idea-drop.mp4`, `subscribers.mp4`, `raw-cut.mp4`, each with a still of the same name (`.png`). |
 | `website-images/` | The six agent cards (01 to 06: Idea, Title, Script, Raw Cut, Motion, Final touches) and three page images (from idea to upload, 1 person 6 agents thumbnail, Claude Code video editing) as used on the YouTube Content Machine page. |
+| `website-agent-gifs/` | Six looping GIF thumbnails (480x320, one per stage: Idea Scout, Title & Thumbnail, Script, Raw Cut, Motion Graphics, Tags/Description/Timestamps) that sit under each stage title in the "They make the video" section of the page. See its README. |
 | `motion-elements/stills/` | 12 cropped stills of the reusable animated elements (see below). |
 | `motion-elements/story-reel-elements/` | The story reel elements as live React/Remotion components with transparent background: 9 elements (channel growth, your week, Meet the workflow pill, video editor timeline, steps, agent list, nine agents, setup hub, several people comment), each as transparent WebM and PNG, plus the source. See its README. |
 | `motion-elements/source/` | The HTML film pages, build scripts, sound scripts and render tools that produce them. |
